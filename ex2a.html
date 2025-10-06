@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ex2a - Braço articulado</title>
+  <style>
+    canvas { background: #222; display:block; margin:auto; }
+  </style>
+</head>
+<body>
+<canvas id="canvas" width="600" height="600"></canvas>
+<script>
+const ctx = document.getElementById("canvas").getContext("2d");
+const L1=100, L2=150; // escalando: 2 e 3
+let t=0;
+function draw() {
+  ctx.clearRect(0,0,600,600);
+  ctx.save(); ctx.translate(300,500);
+
+  // ângulos
+  const ang1 = -Math.PI/2 + (Math.PI/2)*(t/120);
+  const ang2 = 2*ang1;
+
+  // braço
+  ctx.beginPath(); ctx.moveTo(0,0);
+  ctx.lineTo(L1*Math.cos(ang1), L1*Math.sin(ang1));
+  ctx.strokeStyle="white"; ctx.lineWidth=4; ctx.stroke();
+
+  // antebraço
+  ctx.beginPath();
+  ctx.moveTo(L1*Math.cos(ang1), L1*Math.sin(ang1));
+  ctx.lineTo(L1*Math.cos(ang1)+L2*Math.cos(ang2),
+             L1*Math.sin(ang1)+L2*Math.sin(ang2));
+  ctx.strokeStyle="red"; ctx.lineWidth=4; ctx.stroke();
+
+  ctx.restore();
+  t = (t+1)%120; // 2s @60fps
+}
+setInterval(draw,1000/60);
+</script>
+</body>
+</html>
+```

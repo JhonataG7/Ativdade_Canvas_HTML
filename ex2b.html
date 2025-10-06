@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ex2b - Espiral semicirculos</title>
+  <style>
+    canvas { background:#000; display:block; margin:auto; }
+  </style>
+</head>
+<body>
+<canvas id="canvas" width="800" height="600"></canvas>
+<script>
+const ctx = document.getElementById("canvas").getContext("2d");
+let t=0;
+function draw() {
+  ctx.clearRect(0,0,800,600);
+  ctx.translate(400,300);
+
+  // determina semicirculo atual
+  const period=240; // 4s@60fps
+  const step=Math.floor(t/period);
+  const u=(t%period)/period;
+  const r=20*Math.pow(2,step);
+  const centerX=0, centerY=0;
+
+  const startAngle = step%2==0 ? Math.PI : 0;
+  const endAngle = step%2==0 ? 0 : Math.PI;
+
+  const angle=startAngle+(endAngle-startAngle)*u;
+  const px = (step%2==0?-r:r)*Math.cos(angle);
+  const py = r*Math.sin(angle);
+
+  ctx.beginPath();
+  ctx.arc(centerX,centerY,r,startAngle,endAngle,step%2==0);
+  ctx.strokeStyle="gray"; ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(px,py,5,0,2*Math.PI);
+  ctx.fillStyle="red"; ctx.fill();
+
+  ctx.setTransform(1,0,0,1,0,0);
+  t++;
+}
+setInterval(draw,1000/60);
+</script>
+</body>
+</html>

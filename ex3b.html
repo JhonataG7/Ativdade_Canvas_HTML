@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ex3b - Rolando inclinado</title>
+  <style>
+    canvas { background:#000; display:block; margin:auto; }
+  </style>
+</head>
+<body>
+<canvas id="canvas" width="600" height="600"></canvas>
+<script>
+const ctx=document.getElementById("canvas").getContext("2d");
+const R=100, r=25;
+let t=0;
+function project(x,y,z){
+  const scale=1;
+  return {x:300+x, y:300+y-0.5*z};
+}
+function draw(){
+  ctx.clearRect(0,0,600,600);
+  // círculo grande inclinado
+  ctx.beginPath();
+  for(let a=0;a<=360;a++){
+    const rad=a*Math.PI/180;
+    const X=R*Math.cos(rad), Y=R*Math.sin(rad);
+    const p=project(X,Y*Math.cos(Math.PI/3),Y*Math.sin(Math.PI/3));
+    if(a===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+  }
+  ctx.strokeStyle="white"; ctx.stroke();
+
+  const w=2*Math.PI/240;
+  const angle=t*w;
+  const cx=(R-r)*Math.cos(angle);
+  const cy=(R-r)*Math.sin(angle);
+  const rot=-(R-r)/r*angle;
+
+  const center=project(cx,(cy)*Math.cos(Math.PI/3),(cy)*Math.sin(Math.PI/3));
+  ctx.beginPath();
+  ctx.arc(center.x,center.y,r,0,2*Math.PI);
+  ctx.strokeStyle="red"; ctx.stroke();
+
+  const px=center.x+r*Math.cos(rot);
+  const py=center.y+r*Math.sin(rot);
+  ctx.beginPath(); ctx.arc(px,py,4,0,2*Math.PI);
+  ctx.fillStyle="yellow"; ctx.fill();
+
+  t++;
+}
+setInterval(draw,1000/60);
+</script>
+</body>
+</html>
